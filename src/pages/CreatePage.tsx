@@ -91,7 +91,7 @@ export default function CreatePage() {
                 <h2 className={styles.podTitle}>{lecture}</h2>
                 <div className={styles.podDetails}>
                   <div className={styles.podInstructor}>{professor} 교수</div>
-                  <div className={styles.time}>{time.replace("/", " ")}</div>
+                  <div className={styles.time}>{Array.from(new Set(time.split("/"))).join(' ')}</div>
                 </div>
                 <SecondaryButton onClick={() => addLecture(lecture, professor, time)}>
                   만들기
