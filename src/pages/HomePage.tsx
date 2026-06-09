@@ -69,6 +69,7 @@ function LoginView() {
                   <div className={styles.podInstructor}>
                     {lecture.professor} 교수
                   </div>
+                  <div className={styles.time}>{Array.from(new Set(lecture.time.split("/"))).join(' ')}</div>
                 </div>
                 <div>
                   {[lecture.leader, ...(lecture.mates || [])].map(

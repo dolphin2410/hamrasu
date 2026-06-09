@@ -60,8 +60,9 @@ export default function JoinPage() {
               <h2 className={styles.podTitle}>{lecture.lecture_name}</h2>
               <div className={styles.podDetails}>
                 <div className={styles.podInstructor}>
-                  {lecture.professor} 교수님
+                  {lecture.professor} 교수
                 </div>
+                  <div className={styles.time}>{Array.from(new Set(lecture.time.split("/"))).join(' ')}</div>
               </div>
                 <div>
                   {[lecture.leader, ...(lecture.mates || [])].map(
