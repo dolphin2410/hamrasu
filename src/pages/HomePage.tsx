@@ -101,7 +101,7 @@ function NoLoginView() {
   return (
     <div className={styles.boxWindowWrap}>
       <div className={styles.boxWindow}>
-        <div>가을학기를 함께할 사람을 찾습니다.</div>
+        <div>가을학기, 수업을 함께할 사람을 찾습니다.</div>
         <div className={styles.buttonGroup}>
           <PrimaryButton onClick={() => (window.location.href = "/join")}>
             파티 참가하기
