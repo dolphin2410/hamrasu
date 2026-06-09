@@ -15,6 +15,7 @@ const client = createClient(supabaseUrl, supabaseKey);
 
 export default function CreatePage() {
   const [session, setSession] = useState<Session | null>(null);
+  const [isLoading, setLoading] = useState(false);
   const [queryResults, setQueryResults] = useState<
     { professor: string; lecture: string; ratio: number, time: string }[]
   >([]);
@@ -33,6 +34,7 @@ export default function CreatePage() {
   }, [client]);
 
   function query() {
+    setLoading(true)
     axios
       .post(
         "/.netlify/functions/get_sugang_data",
@@ -46,6 +48,7 @@ export default function CreatePage() {
       .then((data) => data.data)
       .then((data) => {
         setQueryResults(data.data);
+        setLoading(false)
       });
   }
 
@@ -81,7 +84,7 @@ export default function CreatePage() {
         </div>
       </div>
       <div className={styles.createPageWrap}>
-        {queryResults.map(({ professor, lecture, time }, index) => {
+        {isLoading ? 'Loading...' : queryResults.map(({ professor, lecture, time }, index) => {
           return (
             <div className={styles.podCard} key={index}>
               <div className={styles.podInfo}>
