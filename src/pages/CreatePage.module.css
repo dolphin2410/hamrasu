@@ -9,6 +9,10 @@
 .searchBarWrap {
     display: flex;
     justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    justify-self: center;
+    gap: 0.5rem 0;
 }
 
 .searchBar {
@@ -16,7 +20,7 @@
 }
 
 .searchBarInput {
-    max-width: 400px;
+    width: min(500px, 60vw);
 }
 
 .pageTitle {

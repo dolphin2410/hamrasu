@@ -73,12 +73,14 @@ export default function CreatePage() {
       <Navbar />
       <h2 className={styles.pageTitle}>파티 만들기</h2>
       <div className={styles.searchBarWrap}>
+          <label htmlFor="text-input">강의 검색: </label>
         <div className={styles.searchBar}>
           <TextInput
             ref={ref}
+            id="text-input"
             className={styles.searchBarInput}
             onKeyUp={(e) => { e.key === 'Enter' && query() }}
-            placeholder="강의를 검색해 보세요"
+            placeholder="ex) 주탐세 최준원"
           />
           <PrimaryButton onClick={query}>검색</PrimaryButton>
         </div>
