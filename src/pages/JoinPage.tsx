@@ -13,27 +13,36 @@ const client = createClient(supabaseUrl, supabaseKey);
 
 export default function JoinPage() {
   const [session, setSession] = useState<Session | null>(null);
+  const [loginRequired, setLoginRequired] = useState(false);
 
   const [lectures, setLectures] = useState<Map<string, PartyObject>>(new Map());
 
   useEffect(() => {
     client.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) {
-        alert("로그인 후 이용해 주세요.");
-        window.location.href = "/";
-        return;
+        if (loginRequired) {
+          alert("로그인 후 이용해 주세요.");
+          window.location.href = "/";
+          return;
+        }
+      } else {
+        setSession(session);
       }
-
-      setSession(session);
 
       const userMap = await getUserMap()
       const partiesMap = await getAllRecords(userMap)
 
       setLectures(partiesMap)
     });
-  }, [client]);
+  }, [client, loginRequired]);
 
   async function joinParty(lecture: string, professor: string) {
+
+    if (!session && !loginRequired) {
+      setLoginRequired(true)
+      return;
+    }
+
     const targetEntry = lectures.get(`${professor}|${lecture}`)
     if (targetEntry?.leader_id === session?.user.id || targetEntry?.mates_ids.includes(session?.user.id!!)) {
       alert('이미 참가한 파티입니다.')
