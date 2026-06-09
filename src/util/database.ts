@@ -1,0 +1,178 @@
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = "https://irzabsmohimbxzyofkeb.supabase.co";
+const supabaseKey =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlyemFic21vaGltYnh6eW9ma2ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5NDM3ODYsImV4cCI6MjA5NjUxOTc4Nn0.Ydl-F-N_Wh_5qucrwLWB3uwol1p1Eiq33bjQtMTa_NU";
+const client = createClient(supabaseUrl, supabaseKey);
+
+export class PartyObject {
+    leader!: string;
+    leader_id!: string;
+    leader_verified!: boolean;
+    mates!: string[];
+    mates_verified!: boolean[];
+    mates_ids!: string[];
+    professor!: string;
+    lecture_name!: string;
+}
+
+export class UserObject {
+    user_id!: string;
+    year!: number;
+    name!: string;
+    verified!: boolean;
+}
+
+export async function registerUser(user_id: string, name: string, year: number): Promise<boolean> {
+    const { error: membersError } = await client.from('raon_members')
+        .insert({ user_id, name, year })
+    
+    if (membersError) {
+        console.error(membersError)
+        return false
+    }
+
+    const { error: verificationError } = await client.from('raon_verified')
+        .insert({ user_id })
+
+    if (verificationError) {
+        console.error(verificationError)
+        return false
+    }
+
+    return true
+}
+
+export async function isUserRegistered(user_id: string): Promise<boolean> {
+    const { data, error } = await client
+        .from("raon_members")
+        .select("*")
+        .eq("user_id", user_id);
+
+    if (error) {
+        console.error(error)
+        return false
+    }
+
+    if (!data || data.length === 0) {
+        return false
+    }
+
+    return true
+}
+
+export async function addPartyRecord(professor: string, lecture_name: string, user_id: string, action: 'join' | 'create'): Promise<boolean> {
+    const { error } = await client.from('raon_parties')
+        .insert({ professor, lecture_name, user_id, action })
+
+    if (error) {
+        console.error(error)
+        return false
+    }
+
+    return true
+}
+
+export async function getUserMap(): Promise<Map<string, UserObject>> {
+    const { data: membersData, error: membersError } = await client.from('raon_members')
+        .select("*")
+
+    if (membersError) {
+        console.error(membersError)
+        return new Map()
+    }
+
+    const { data: verificationData, error: verificationError } = await client.from('raon_verified')
+        .select("*")
+
+    if (verificationError) {
+        console.error(verificationError)
+        return new Map()
+    }
+
+    const userMap: Map<string, UserObject> = new Map()
+
+    if (verificationData.length !== membersData.length) {
+        //! TODO: Find a way to fix this
+        console.error("Verification Table Length and Members Table Length Mismatch")
+        return new Map()
+    }
+
+    for (let i = 0; i < membersData.length; i++) {
+        const membersDataRow = membersData[i]
+        const verificationDataRow = verificationData.find(vd => vd.user_id === membersDataRow.user_id)
+
+        if (!verificationDataRow) {
+            //! TODO: Find a way to fix this
+            console.error('User Initialized Incorrectly')
+            return new Map()
+        }
+
+        userMap.set(membersDataRow.user_id, { 
+            user_id: membersDataRow.user_id,
+            name: membersDataRow.name,
+            year: membersDataRow.year,
+            verified: !verificationDataRow ? false : verificationDataRow.verified
+        })
+    }
+
+    return userMap
+}
+
+export async function getAllRecords(user_map: Map<string, UserObject>): Promise<Map<string, PartyObject>> {
+    const { data, error } = await client.from("raon_parties")
+        .select("*")
+        .order('created_at')
+
+    if (error) {
+        console.error(error)
+        return new Map()
+    }
+
+    const partiesObject: Map<string, PartyObject> = new Map()
+
+    if (data) {
+        for (const row of data) {
+            let userObject = user_map.get(row.user_id)
+
+            if (!userObject?.name)
+                continue
+
+            if (row.action == 'create') {
+                const targetObjectExists = partiesObject.has(`${row.professor}|${row.lecture_name}`)
+
+                //! TODO 해결 방안 찾기
+                if (targetObjectExists)
+                    continue
+
+                partiesObject.set(`${row.professor}|${row.lecture_name}`, {
+                    leader: userObject.name,
+                    leader_verified: userObject.verified,
+                    leader_id: userObject.user_id,
+                    mates: [],
+                    mates_verified: [],
+                    mates_ids: [],
+                    professor: row.professor,
+                    lecture_name: row.lecture_name
+                })
+            } else {
+                const targetObject = partiesObject.get(`${row.professor}|${row.lecture_name}`)
+
+                //! TODO: 해결하기
+                if (!targetObject)
+                    continue
+
+                if (targetObject.leader_id === userObject.user_id || targetObject.mates_ids.includes(userObject.user_id)) 
+                    continue
+
+                targetObject.mates.push(userObject.name)
+                targetObject.mates_ids.push(userObject.user_id)
+                targetObject.mates_verified.push(userObject.verified)
+
+                partiesObject.set(`${row.professor}|${row.lecture_name}`, targetObject)
+            }
+        }
+    }
+
+    return partiesObject
+}

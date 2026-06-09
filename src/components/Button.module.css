@@ -1,0 +1,15 @@
+.primaryButton {
+    background-color: black;
+    color: white;
+    border: 1px solid black;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.secondaryButton {
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}

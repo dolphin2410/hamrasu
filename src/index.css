@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbit&display=swap');
+
+* {
+  font-family: "Orbit", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  border: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  --global-padding: 8rem;
+}
+
+html, body, #root {
+    min-height: 100vh;
+}
+
+@media (max-width: 700px) {
+    * {
+        --global-padding: 0rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+}

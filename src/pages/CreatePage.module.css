@@ -1,0 +1,59 @@
+.createPageWrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 5rem 0;
+}
+
+.searchBarWrap {
+    display: flex;
+    justify-content: center;
+}
+
+.searchBar {
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.25);
+}
+
+.searchBarInput {
+    max-width: 400px;
+}
+
+.pageTitle {
+    margin: 4rem 0;
+    text-align: center;
+}
+
+.createPageWrap {
+    padding: 0 var(--global-padding);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem 0.5rem;
+}
+
+.podCard {
+    padding: 1rem;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-self: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(calc(100vw - 2rem), 300px);
+    height: 250px;
+    text-align: center;
+}
+
+.podInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.podDetails {
+    font-size: 0.9rem;
+    color: gray;
+    margin-bottom: 1rem;
+}

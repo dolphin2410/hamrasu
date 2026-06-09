@@ -1,0 +1,7 @@
+.textInput {
+    padding: 0.5rem 1rem;
+}
+
+.textInput:focus {
+    outline: none;
+}
