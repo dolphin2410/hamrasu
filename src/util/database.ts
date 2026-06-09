@@ -14,6 +14,7 @@ export class PartyObject {
     mates_ids!: string[];
     professor!: string;
     lecture_name!: string;
+    time!: string;
 }
 
 export class UserObject {
@@ -61,9 +62,9 @@ export async function isUserRegistered(user_id: string): Promise<boolean> {
     return true
 }
 
-export async function addPartyRecord(professor: string, lecture_name: string, user_id: string, action: 'join' | 'create'): Promise<boolean> {
+export async function addPartyRecord(professor: string, lecture_name: string, user_id: string, time: string, action: 'join' | 'create'): Promise<boolean> {
     const { error } = await client.from('raon_parties')
-        .insert({ professor, lecture_name, user_id, action })
+        .insert({ professor, lecture_name, user_id, time, action })
 
     if (error) {
         console.error(error)
@@ -153,7 +154,8 @@ export async function getAllRecords(user_map: Map<string, UserObject>): Promise<
                     mates_verified: [],
                     mates_ids: [],
                     professor: row.professor,
-                    lecture_name: row.lecture_name
+                    lecture_name: row.lecture_name,
+                    time: row.time
                 })
             } else {
                 const targetObject = partiesObject.get(`${row.professor}|${row.lecture_name}`)

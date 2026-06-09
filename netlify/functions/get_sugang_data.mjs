@@ -44,6 +44,7 @@ exports.handler = async (event) => {
         let finalData = _data.map((r) => ({
             professor: r['주담당교수'],
             lecture: r['교과목명'],
+            time: r['수업교시'],
             ratio: parseInt(r['수강신청인원']) / parseInt(r['정원'].split('(')[0])
         }))
 

@@ -16,7 +16,7 @@ const client = createClient(supabaseUrl, supabaseKey);
 export default function CreatePage() {
   const [session, setSession] = useState<Session | null>(null);
   const [queryResults, setQueryResults] = useState<
-    { professor: string; lecture: string; ratio: number }[]
+    { professor: string; lecture: string; ratio: number, time: string }[]
   >([]);
   const ref = useRef<HTMLInputElement | null>(null);
 
@@ -49,14 +49,14 @@ export default function CreatePage() {
       });
   }
 
-  async function addLecture(lecture: string, professor: string) {
+  async function addLecture(lecture: string, professor: string, time: string) {
     const usersMap = await getUserMap()
     const partyObject = await getAllRecords(usersMap)
 
     if (partyObject.has(`${professor}|${lecture}`)) {
       alert('이미 존재하는 파티입니다.')
     } else {
-      const res = await addPartyRecord(professor, lecture, session?.user.id!!, 'create')
+      const res = await addPartyRecord(professor, lecture, session?.user.id!!, time, 'create')
       if (res) {
         alert('파티 생성에 성공하였습니다!')
       } else {
@@ -81,15 +81,16 @@ export default function CreatePage() {
         </div>
       </div>
       <div className={styles.createPageWrap}>
-        {queryResults.map(({ professor, lecture }, index) => {
+        {queryResults.map(({ professor, lecture, time }, index) => {
           return (
             <div className={styles.podCard} key={index}>
               <div className={styles.podInfo}>
                 <h2 className={styles.podTitle}>{lecture}</h2>
                 <div className={styles.podDetails}>
                   <div className={styles.podInstructor}>{professor} 교수</div>
+                  <div className={styles.time}>{time.replace("/", " ")}</div>
                 </div>
-                <SecondaryButton onClick={() => addLecture(lecture, professor)}>
+                <SecondaryButton onClick={() => addLecture(lecture, professor, time)}>
                   만들기
                 </SecondaryButton>
               </div>
