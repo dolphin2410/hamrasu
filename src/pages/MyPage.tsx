@@ -36,6 +36,10 @@ export default function MyPage() {
   }, [client]);
 
   useEffect(() => {
+    if (lectures.size === 0) {
+        return
+    }
+
     const myLecturesMap = new Map();
 
     lectures.forEach((v, k) => {
@@ -55,7 +59,7 @@ export default function MyPage() {
       <Navbar />
       <h2 className={styles.pageTitle}>{username} 파티</h2>
       <div className={styles.homepageLoginWrap}>
-        {myLectures && myLectures.size === 0 && (
+        {!myLectures && (
             <div className={styles.raonraindiv}>
                 <img src="/raonrain.jpeg" width={200} />
                 아직 아무것도 없어요
