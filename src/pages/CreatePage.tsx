@@ -84,7 +84,7 @@ export default function CreatePage() {
         </div>
       </div>
       <div className={styles.createPageWrap}>
-        {isLoading ? 'Loading...' : queryResults.map(({ professor, lecture, time }, index) => {
+        {isLoading ? <div style={{ textAlign: 'center' }}>'Loading...'</div> : queryResults.map(({ professor, lecture, time }, index) => {
           return (
             <div className={styles.podCard} key={index}>
               <div className={styles.podInfo}>
