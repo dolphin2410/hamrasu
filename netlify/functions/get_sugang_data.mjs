@@ -8,7 +8,7 @@ exports.handler = async (event) => {
     const { query } = jsonBody
 
     try {
-        const filePath = path.resolve(__dirname, `data/sugangdata.xls`);
+        const filePath = path.resolve(__dirname, `data/25-2.xls`);
 
         const fileBuffer = fs.readFileSync(filePath);
         const workbook = XLSX.read(fileBuffer, { type: 'buffer' });
