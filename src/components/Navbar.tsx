@@ -60,7 +60,7 @@ export default function Navbar() {
 
   return (
     <nav className={styles.navbar}>
-      <h1 className={styles.title} onClick={() => window.location.href = "/"}>🦁://함라수</h1>
+      <h1 className={styles.title} onClick={() => window.location.href = "/"}><img src="/raonface.jpeg" width={70} />함라수</h1>
       {session ? 
         window.location.pathname !== "/mypage" ? (
           <span className={styles.user} onClick={() => window.location.href = "/mypage"}>
