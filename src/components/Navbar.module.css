@@ -12,11 +12,12 @@
 }
 
 .user {
-    display: inline-block;
     cursor: pointer;
     background-color: black;
     color: white;
     padding: 0.25rem 0.5rem;
+    display: flex;
+    align-items: center;
 }
 
 .highlight {

@@ -2,6 +2,7 @@ import { createClient, type Session } from "@supabase/supabase-js";
 import styles from "./Navbar.module.css";
 import { useEffect, useState } from "react";
 import { isUserRegistered, registerUser } from "../util/database";
+import { FaGoogle } from "react-icons/fa";
 
 const supabaseUrl = "https://irzabsmohimbxzyofkeb.supabase.co";
 const supabaseKey =
@@ -66,7 +67,7 @@ export default function Navbar() {
         </span>
       ) : (
         <span className={styles.user} onClick={signInWithGoogle}>
-          로그인
+          <FaGoogle />&nbsp;스누메일 로그인
         </span>
       )}
     </nav>
