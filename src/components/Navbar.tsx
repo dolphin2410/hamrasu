@@ -15,8 +15,8 @@ export default function Navbar() {
     await client.auth.signInWithOAuth({
       provider: "google",
       options: {
-        // redirectTo: "https://hamrasu.netlify.app/",
-        redirectTo: "http://localhost:8888",
+        redirectTo: "https://hamrasu.netlify.app/",
+        // redirectTo: "http://localhost:8888",
       },
     });
   }
