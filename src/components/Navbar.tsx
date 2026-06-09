@@ -25,7 +25,7 @@ export default function Navbar() {
   async function signOut() {
     await client.auth.signOut();
     setSession(null);
-    if (window.location.href == "/") {
+    if (window.location.pathname == "/") {
         window.location.reload()
     }
     window.location.href = "/"
@@ -61,15 +61,20 @@ export default function Navbar() {
   return (
     <nav className={styles.navbar}>
       <h1 className={styles.title} onClick={() => window.location.href = "/"}>🦁://함라수</h1>
-      {session ? (
-        <span className={styles.user} onClick={signOut}>
-          로그아웃
-        </span>
-      ) : (
-        <span className={styles.user} onClick={signInWithGoogle}>
-          <FaGoogle />&nbsp;스누메일 로그인
-        </span>
-      )}
+      {session ? 
+        window.location.pathname !== "/mypage" ? (
+          <span className={styles.user} onClick={() => window.location.href = "/mypage"}>
+            마이페이지
+          </span>
+        ) : (
+          <span className={styles.user} onClick={signOut}>
+            로그아웃
+          </span>
+        ) : (
+          <span className={styles.user} onClick={signInWithGoogle}>
+            <FaGoogle />&nbsp;스누메일 로그인
+          </span>
+        )}
     </nav>
   );
 }
