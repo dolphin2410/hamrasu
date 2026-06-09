@@ -40,8 +40,6 @@ export default function Navbar() {
       if (session?.user.email?.endsWith('@snu.ac.kr')) {
         setSession(session);
 
-        console.log(session.user)
-
         if (!(await isUserRegistered(session.user.id))) {
           const metadata = session.user.user_metadata.name.split(" / ")
           const name = metadata[0];
