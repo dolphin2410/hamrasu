@@ -40,7 +40,7 @@ export default function JoinPage() {
       return
     }
 
-    const result = await addPartyRecord(professor, lecture, session?.user.id!!, 'join')
+    const result = await addPartyRecord(professor, lecture, session?.user.id!!, '', 'join')
 
     if (result) {
       alert('파티에 참가하였습니다!')
