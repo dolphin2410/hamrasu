@@ -19,14 +19,13 @@ export class PartyObject {
 
 export class UserObject {
     user_id!: string;
-    year!: number;
     name!: string;
     verified!: boolean;
 }
 
-export async function registerUser(user_id: string, name: string, year: number): Promise<boolean> {
+export async function registerUser(user_id: string, name: string): Promise<boolean> {
     const { error: membersError } = await client.from('raon_members')
-        .insert({ user_id, name, year })
+        .insert({ user_id, name })
     
     if (membersError) {
         console.error(membersError)
@@ -112,7 +111,6 @@ export async function getUserMap(): Promise<Map<string, UserObject>> {
         userMap.set(membersDataRow.user_id, { 
             user_id: membersDataRow.user_id,
             name: membersDataRow.name,
-            year: membersDataRow.year,
             verified: !verificationDataRow ? false : verificationDataRow.verified
         })
     }

@@ -15,7 +15,8 @@ export default function Navbar() {
     await client.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: "https://hamrasu.netlify.app/",
+        // redirectTo: "https://hamrasu.netlify.app/",
+        redirectTo: "http://localhost:8888",
       },
     });
   }
@@ -39,11 +40,13 @@ export default function Navbar() {
       if (session?.user.email?.endsWith('@snu.ac.kr')) {
         setSession(session);
 
-        if (!(await isUserRegistered(session.user.id))) {
-          const name = prompt("이름을 입력해 주세요. [ex. 차재민]") || '';
-          const year = prompt("학번을 입력해 주세요. [ex. 26]") || '';
+        console.log(session.user)
 
-          const results = await registerUser(session.user.id, name,  parseInt(year))
+        if (!(await isUserRegistered(session.user.id))) {
+          const metadata = session.user.user_metadata.name.split(" / ")
+          const name = metadata[0];
+
+          const results = await registerUser(session.user.id, name)
           if (!results) {
               alert('오류가 발생했습니다!')
           }
