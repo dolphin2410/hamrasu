@@ -73,7 +73,7 @@ export default function CreatePage() {
       <Navbar />
       <h2 className={styles.pageTitle}>파티 만들기</h2>
       <div className={styles.searchBarWrap}>
-          <label htmlFor="text-input">강의 검색: </label>
+          <label htmlFor="text-input">강의 검색</label>
         <div className={styles.searchBar}>
           <TextInput
             ref={ref}
