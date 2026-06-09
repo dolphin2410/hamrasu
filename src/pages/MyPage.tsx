@@ -14,7 +14,7 @@ const client = createClient(supabaseUrl, supabaseKey);
 export default function MyPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [username, setUsername] = useState("내");
-  const [lectures, setLectures] = useState<Map<string, PartyObject>>(new Map());
+  const [lectures, setLectures] = useState<Map<string, PartyObject> | null>(null);
   const [myLectures, setMyLectures] = useState<Map<string, PartyObject> | null>(null);
 
   useEffect(() => {
@@ -36,9 +36,8 @@ export default function MyPage() {
   }, [client]);
 
   useEffect(() => {
-    if (lectures.size === 0) {
+    if (!lectures || lectures.size === 0)
         return
-    }
 
     const myLecturesMap = new Map();
 
@@ -57,9 +56,9 @@ export default function MyPage() {
   return (
     <>
       <Navbar />
-      <h2 className={styles.pageTitle}>{username} 파티</h2>
+      {lectures && <h2 className={styles.pageTitle}>{username} 파티</h2>}
       <div className={styles.homepageLoginWrap}>
-        {!myLectures && (
+        {lectures && !myLectures && (
             <div className={styles.raonraindiv}>
                 <img src="/raonrain.jpeg" width={200} />
                 아직 아무것도 없어요
@@ -71,7 +70,7 @@ export default function MyPage() {
                 </SecondaryButton>
             </div>)}
 
-        {myLectures && Array.from(myLectures.values()).map((lecture, index) => {
+        {lectures && myLectures && Array.from(myLectures.values()).map((lecture, index) => {
           return (
             <div className={styles.podCard} key={index}>
               <div className={styles.podInfo}>
