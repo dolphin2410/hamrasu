@@ -1,5 +1,5 @@
 .boxWindowWrap {
-    height: calc(100vh - 8rem);
+    height: calc(100vh - 6rem);
     width: 100vw;
     display: flex;
     align-items: center;
@@ -188,14 +188,19 @@ span[data-verified=false] {
     .sectionGrid > .sectionWrapFirst {
         grid-column: 1;
         grid-row: 1;
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .hamrasuTitle {
         transform: translateY(-4rem);
-        margin-right: 20px;
-        margin-left: 20px;
     }
 
     .sectionGrid > .sectionWrapSecond {
         grid-column: 1;
         grid-row: 2;
+        padding-right: 20px;
+        padding-left: 20px;
     }
 
     .boxWindowWrap {
@@ -203,12 +208,40 @@ span[data-verified=false] {
     }
 
     .boxWindow {
-        transform: translateY(-4rem);
+        transform: translateY(-2rem);
+    }
+
+    .hamrasuDescription {
+        box-shadow: none;
+    }
+
+    .whatis {
+        background-color: #fff !important;
+    }
+
+    .howto {
+        background-color: rgba(162, 143, 0, 0.283);
     }
 }
 
 @media screen and (max-width: 700px) {
-    .sectionGrid > .sectionWrapFirst {
+    .sectionGrid > .hamrasuTitle {
         font-size: 3rem;
     }
+}
+
+.title, .subtitle {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.whatis, .howto {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.whatis {
+    background-color: rgba(162, 143, 0, 0.283);
 }

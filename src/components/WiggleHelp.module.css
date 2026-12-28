@@ -1,0 +1,33 @@
+.wiggle_help_container {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    align-items: center;
+    bottom: 20px;
+    background-color: rgba(185, 184, 184, 0.407);
+    border-radius: 10px;
+    padding: 10px 20px;
+    animation: wiggle-help infinite 2s ease-in-out;
+}
+
+@keyframes wiggle-help {
+    0% {
+        transform: translateY(5px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(5px);
+    }
+}
+
+.wiggle_help_container::after {
+    display: block;
+    justify-self: center;
+    content: "Scroll Down";
+    font-size: 0.7rem;
+}

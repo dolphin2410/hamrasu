@@ -67,12 +67,12 @@ export default function Navbar() {
     <nav className={styles.navbar}>
       <h1 className={styles.title} onClick={() => window.location.href = "/"}><img src="/raonface.jpeg" width={70} />함라수</h1>
       <div className={styles.navGroup}>
-        {session && <span id="burger" onClick={onBurgerClick} className={styles.burger}>
+        <span id="burger" onClick={onBurgerClick} className={styles.burger}>
           <span></span>
           <span></span>
           <span></span>
-          </span>}
-        <span id="navGroupContents" className={clsx(styles.navGroupContents, styles.hidden)}>
+          </span>
+        <span id="navGroupContents" data-single={!session} className={clsx(styles.navGroupContents, styles.hidden)}>
           {session && <span className={styles.defaultNavButton} onClick={() => window.location.href = "/join"}>
             📩 파티 참가하기
           </span>}
