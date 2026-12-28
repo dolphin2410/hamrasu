@@ -3,6 +3,7 @@ import styles from "./Navbar.module.css";
 import { useEffect, useState } from "react";
 import { isUserRegistered, registerUser } from "../util/database";
 import { FaGoogle } from "react-icons/fa";
+import clsx from "clsx";
 
 const supabaseUrl = "https://irzabsmohimbxzyofkeb.supabase.co";
 const supabaseKey =
@@ -58,23 +59,42 @@ export default function Navbar() {
     });
   }, [client]);
 
+  function onBurgerClick() {
+    document.querySelector("#navGroupContents")?.classList.toggle(styles.hidden)
+  }
+
   return (
     <nav className={styles.navbar}>
       <h1 className={styles.title} onClick={() => window.location.href = "/"}><img src="/raonface.jpeg" width={70} />함라수</h1>
-      {session ? 
-        window.location.pathname !== "/mypage" ? (
-          <span className={styles.user} onClick={() => window.location.href = "/mypage"}>
-            마이페이지
+      <div className={styles.navGroup}>
+        {session && <span id="burger" onClick={onBurgerClick} className={styles.burger}>
+          <span></span>
+          <span></span>
+          <span></span>
+          </span>}
+        <span id="navGroupContents" className={clsx(styles.navGroupContents, styles.hidden)}>
+          {session && <span className={styles.defaultNavButton} onClick={() => window.location.href = "/join"}>
+            📩 파티 참가하기
+          </span>}
+          {session && <span className={styles.defaultNavButton} onClick={() => window.location.href = "/create"}>
+            ✨ 파티 만들기
+          </span>}
+          {session ? 
+            window.location.pathname !== "/mypage" ? (
+              <span className={styles.user} onClick={() => window.location.href = "/mypage"}>
+                마이페이지
+              </span>
+            ) : (
+              <span className={styles.user} onClick={signOut}>
+                로그아웃
+              </span>
+            ) : (
+              <span className={styles.user} onClick={signInWithGoogle}>
+                <FaGoogle />&nbsp;스누메일 로그인
+              </span>
+            )}
           </span>
-        ) : (
-          <span className={styles.user} onClick={signOut}>
-            로그아웃
-          </span>
-        ) : (
-          <span className={styles.user} onClick={signInWithGoogle}>
-            <FaGoogle />&nbsp;스누메일 로그인
-          </span>
-        )}
+        </div>
     </nav>
   );
 }

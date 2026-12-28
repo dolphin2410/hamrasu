@@ -1,9 +1,11 @@
 .boxWindowWrap {
-    height: calc(100vh - 6rem);
+    height: calc(100vh - 8rem);
     width: 100vw;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-top: 4rem;
+    background-color: rgba(162, 143, 0, 0.283);
 }
 
 .boxWindow {
@@ -14,6 +16,7 @@
     flex-direction: column;
     justify-content: space-around;
     text-align: center;
+    background-color: #fff;
 }
 
 .buttonGroup {
@@ -74,3 +77,138 @@ span[data-verified=false] {
 [data-tooltip]:after{content: '';border-left:5px solid transparent;top:2px;border-right:5px solid transparent;border-top:5px solid rgb(153, 0, 255);}
 [data-tooltip]:not([data-tooltip=""]):hover:before{visibility:visible;opacity:1;top:-30px}
 [data-tooltip]:not([data-tooltip=""]):hover:after{visibility:visible;opacity:1;top:-8px}
+
+.sectionGrid {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr 100px;
+    grid-template-rows: 70px 1fr 70px;
+    width: 100vw;
+    height: calc(100vh - 8rem);
+}
+
+.sectionGrid > .sectionWrapFirst {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.sectionGrid > .sectionWrapSecond {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.hamrasuTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.hamrasuDescription {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-direction: column;
+    background-color: rgba(162, 143, 0, 0.283);
+    padding-top: 50px;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.16);
+    padding-bottom: 50px;
+}
+
+.jackpotAnimation, .jackpotAnimationFixed {
+    height: 5rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 5rem;
+    z-index: -1;
+}
+
+.jackpotAnimation > span {
+    text-align: center;
+    color: rgb(162, 108, 0);
+    animation: jackpot 6.2s cubic-bezier(0.15, 0.85, 0.25, 1) forwards infinite;
+}
+
+@keyframes jackpot {
+    0% {
+        transform: translateY(0rem);
+    }
+
+    25% {
+        transform: translateY(-5rem);
+    }
+
+    50% {
+        transform: translateY(-10rem);
+    }
+
+    75% {
+        transform: translateY(-15rem);
+    }
+
+    100% {
+        transform: translateY(-20rem);
+    }
+}
+
+.raoni {
+    color: rgb(162, 108, 0);
+}
+
+.susinpot {
+    font-size: 3rem;
+}
+
+.underline {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    transform: scaleX(40);
+}
+
+@media screen and (max-width: 1200px) {
+ .sectionGrid {
+    grid-template-columns: 30px 1fr 1fr 30px;
+ }   
+}
+
+@media screen and (max-width: 1000px) {
+ .sectionGrid {
+    grid-template-columns: 10px 1fr 1fr 10px;
+ }   
+}
+
+@media screen and (max-width: 900px) {
+    .sectionGrid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        height: calc(200vh - 8rem);
+    }
+
+    .sectionGrid > .sectionWrapFirst {
+        grid-column: 1;
+        grid-row: 1;
+        transform: translateY(-4rem);
+        margin-right: 20px;
+        margin-left: 20px;
+    }
+
+    .sectionGrid > .sectionWrapSecond {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .boxWindowWrap {
+        background-color: #fff;
+    }
+
+    .boxWindow {
+        transform: translateY(-4rem);
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .sectionGrid > .sectionWrapFirst {
+        font-size: 3rem;
+    }
+}
