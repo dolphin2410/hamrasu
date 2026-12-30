@@ -82,11 +82,11 @@ export default function Navbar() {
           {session ? 
             window.location.pathname !== "/mypage" ? (
               <span className={styles.user} onClick={() => window.location.href = "/mypage"}>
-                마이페이지
+                🦁 마이페이지
               </span>
             ) : (
               <span className={styles.user} onClick={signOut}>
-                로그아웃
+                🔑 로그아웃
               </span>
             ) : (
               <span className={styles.user} onClick={signInWithGoogle}>
