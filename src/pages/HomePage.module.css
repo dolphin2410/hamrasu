@@ -327,6 +327,40 @@ input[type="checkbox"] {
 .footer {
     background-color: black;
     padding: 40px 20px;
-    color: white;
+    color: rgb(175, 175, 175);
     text-align: center;
+}
+
+.footerContents {
+    display: flex;
+    justify-self: center;
+    justify-content: space-between;
+    width: min(80vw, 600px);
+    margin-bottom: 20px;
+}
+
+.footerContents > a {
+    text-decoration: none;
+    color:  rgb(227, 192, 80);
+    font-size: 1.2rem;
+    padding-bottom: 10px;
+}
+
+.footerContents > .highlighted {
+    color: white;
+    border-bottom: 3px solid rgb(227, 192, 80);
+}
+
+@media screen and (max-width: 650px) {
+    .footerContents {
+        flex-direction: column;
+    }
+
+    .footerContents > .highlighted {
+        border-bottom: none;
+    }
+
+    .footerContents > a {
+        margin-bottom: none;
+    }
 }

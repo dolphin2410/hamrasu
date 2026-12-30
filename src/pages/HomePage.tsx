@@ -98,7 +98,14 @@ export default function HomePage() {
         </div>
       </div>
       <div className={styles.footer}>
-        Copyright &copy; 2026-2027 SNUCLS_RAON. Licensed under the GNU GPL v3.0.
+        <div className={styles.footerContents}>
+          <a href="https://raw.githubusercontent.com/dolphin2410/hamrasu/refs/heads/main/privacy.md" className={styles.highlighted}>개인정보 처리 방침</a>
+          <a href="https://instagram.com/snucls_raon" className={styles.normalFooter}>라온반 인스타그램</a>
+          <a href="https://github.com/dolphin2410/hamrasu/" className={styles.normalFooter}>함라수 GitHub</a>
+        </div>
+        <span className={styles.copyrightFooter}>
+          Copyright &copy; 2026-2027 SNUCLS_RAON. Licensed under the GNU GPL v3.0.
+        </span>
       </div>
       <WiggleHelp />
       <div className={clsx(styles.unmodal, styles.hidden)} ref={unmodalRef} onClick={toggleModal}></div>
