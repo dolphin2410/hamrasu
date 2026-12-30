@@ -97,6 +97,9 @@ export default function HomePage() {
           </div>
         </div>
       </div>
+      <div className={styles.footer}>
+        Copyright &copy; 2026-2027 SNUCLS_RAON. Licensed under the GNU GPL v3.0.
+      </div>
       <WiggleHelp />
       <div className={clsx(styles.unmodal, styles.hidden)} ref={unmodalRef} onClick={toggleModal}></div>
       <div className={clsx(styles.modal, styles.hidden)} ref={modalRef}>

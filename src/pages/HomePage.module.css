@@ -323,3 +323,10 @@ span[data-verified=false] {
 input[type="checkbox"] {
     transform: scale(1.5);
 }
+
+.footer {
+    background-color: black;
+    padding: 40px 20px;
+    color: white;
+    text-align: center;
+}
