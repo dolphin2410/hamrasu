@@ -329,14 +329,18 @@ input[type="checkbox"] {
     padding: 40px 20px;
     color: rgb(175, 175, 175);
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
 }
 
 .footerContents {
     display: flex;
-    justify-self: center;
     justify-content: space-between;
     width: min(80vw, 600px);
     margin-bottom: 20px;
+    justify-self: center;
 }
 
 .footerContents > a {
