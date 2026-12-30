@@ -73,6 +73,51 @@ export async function addPartyRecord(professor: string, lecture_name: string, us
     return true
 }
 
+export async function removePartyRecord(professor: string, lecture_name: string, user_id: string): Promise<boolean> {
+    const { data, error: queryError } = await client.from("raon_parties")
+        .select("*")
+        .eq('professor', professor)
+        .eq('lecture_name', lecture_name)
+        .order('created_at')
+
+    if (!data) return false
+
+    const targetUserAction = data.find(x => x.user_id === user_id)?.action
+    
+    if (targetUserAction === 'create') {
+        if (data.length > 1) {
+            const { error: updateError } = await client.from('raon_parties')
+                .update({ action: 'create' })
+                .eq('user_id', data[1].user_id)
+
+            if (updateError) {
+                console.error(updateError)
+                return false
+            }
+        }
+    } else if (targetUserAction !== 'join') {
+        return false
+    }
+
+    if (queryError) {
+        console.error(queryError)
+        return false
+    }
+    
+    const { error: removeError } = await client.from('raon_parties')
+        .delete()
+        .eq('user_id', user_id)
+        .eq('professor', professor)
+        .eq('lecture_name', lecture_name)
+
+    if (removeError) {
+        console.error(removeError)
+        return false
+    }
+
+    return true
+}
+
 export async function getUserMap(): Promise<Map<string, UserObject>> {
     const { data: membersData, error: membersError } = await client.from('raon_members')
         .select("*")

@@ -19,6 +19,10 @@ export default function CreatePage() {
   const [queryResults, setQueryResults] = useState<
     { professor: string; lecture: string; ratio: number, time: string }[]
   >([]);
+  const [pages, setPages] = useState<number>(0)
+  const [chapter, setChapter] = useState<number>(0)
+  const [currentPage, setCurrentPage] = useState<number>(0)
+
   const ref = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -33,12 +37,24 @@ export default function CreatePage() {
     });
   }, [client]);
 
-  function query() {
+  function modifyChapter(delta: number) {
+    if (delta === 1) {
+      if ((chapter + 1) * 5 < pages) {
+        setChapter(chapter + 1)
+      }
+    } else if (delta === -1) {
+      if (chapter > 0) {
+        setChapter(chapter - 1)
+      }
+    }
+  }
+
+  function query(targetPage: number = 0) {
     setLoading(true)
     axios
       .post(
         "/.netlify/functions/get_sugang_data",
-        JSON.stringify({ query: ref.current!!.value }),
+        JSON.stringify({ query: ref.current!!.value, page: targetPage }),
         {
           headers: {
             "Content-Type": "application/json",
@@ -48,7 +64,9 @@ export default function CreatePage() {
       .then((data) => data.data)
       .then((data) => {
         setQueryResults(data.data);
+        setPages(data.pages)
         setLoading(false)
+        setCurrentPage(targetPage)
       });
   }
 
@@ -65,6 +83,7 @@ export default function CreatePage() {
       } else {
         alert('오류가 발생하였습니다.')
       }
+      window.location.reload()
     }
   }
 
@@ -82,7 +101,7 @@ export default function CreatePage() {
             onKeyUp={(e) => { e.key === 'Enter' && query() }}
             placeholder="ex) 주탐세 최준원"
           />
-          <PrimaryButton onClick={query}>검색</PrimaryButton>
+          <PrimaryButton onClick={() => query(0)}>검색</PrimaryButton>
         </div>
       </div>
       <div className={styles.createPageWrap}>
@@ -102,6 +121,15 @@ export default function CreatePage() {
             </div>
           );
         })}
+      </div>
+      <div className={styles.lectureNavigator}>
+        {queryResults.length > 0 && <span onClick={() => modifyChapter(-1)} data-disabled={chapter === 0}>&lt;</span>}
+        {
+          Array(pages).fill(0).map((_v, i) => i + 1).splice(chapter * 5, 5).map(v => (
+            <span onClick={() => query(v - 1)} key={v} data-disabled={currentPage !== v - 1}>{v}</span>
+          ))
+        }
+        {queryResults.length > 0 && <span onClick={() => modifyChapter(1)} data-disabled={(chapter + 1) * 5 >= pages}>&gt;</span>}
       </div>
     </>
   );

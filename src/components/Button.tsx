@@ -15,3 +15,11 @@ export function SecondaryButton({ children, ...props }: { children: React.ReactN
         </button>
     )
 }
+
+export function DangerButton({ children, ...props }: { children: React.ReactNode } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+    return (
+        <button className={styles.dangerButton} {...props}>
+            {children}
+        </button>
+    )
+}

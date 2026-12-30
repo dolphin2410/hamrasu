@@ -18,7 +18,7 @@
 .joinPageWrap {
     padding: 0 var(--global-padding);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 2rem 0.5rem;
 }
 
@@ -34,6 +34,7 @@
     width: min(calc(100vw - 2rem), 300px);
     height: 250px;
     text-align: center;
+    cursor: pointer;
 }
 
 .podInfo {
@@ -50,6 +51,10 @@
     margin-bottom: 1rem;
 }
 
+.podColleagueList {
+    margin-bottom: 10px;
+}
+
 span[data-verified=false] {
     color: rgb(153, 0, 255);
     cursor: pointer;
@@ -62,3 +67,66 @@ span[data-verified=false] {
 [data-tooltip]:after{content: '';border-left:5px solid transparent;top:2px;border-right:5px solid transparent;border-top:5px solid rgb(153, 0, 255);}
 [data-tooltip]:not([data-tooltip=""]):hover:before{visibility:visible;opacity:1;top:-30px}
 [data-tooltip]:not([data-tooltip=""]):hover:after{visibility:visible;opacity:1;top:-8px}
+
+.modal {
+    position: fixed;
+    max-width: 400px;
+    width: 80vw;
+    max-height: 80vh;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    justify-self: center;
+    align-self: center;
+    background-color: white;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.283);
+    z-index: 30;
+    overflow-y: scroll;
+    padding: 40px 60px 20px 60px;
+}
+
+.unmodal {
+    position: fixed;
+    z-index: 25;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background-color: rgba(88, 88, 88, 0.572);
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.modalTop {
+    padding-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.modalTitle, .modalExit {
+    display: inline;
+}
+
+.modalExit {
+    cursor: pointer;
+}
+
+.modalList {
+    list-style-type: none;
+}
+
+.modalListItem {
+    border: 1px solid black;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+}
+
+.lectureExitButtonWrapper {
+    border: none;
+    display: flex;
+    justify-content: center;
+}

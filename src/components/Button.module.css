@@ -13,3 +13,16 @@
     padding: 0.5rem 1rem;
     cursor: pointer;
 }
+
+button[data-disabled="true"] {
+    color: gray;
+    border-color: gray;
+}
+
+.dangerButton {
+    background-color: rgb(255, 106, 106);
+    color: black;
+    border: 1px solid black;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}

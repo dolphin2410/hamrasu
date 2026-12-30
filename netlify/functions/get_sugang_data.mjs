@@ -5,7 +5,8 @@ import * as XLSX from 'xlsx';
 exports.handler = async (event) => {
     const jsonBody = JSON.parse(event.body)
 
-    const { query } = jsonBody
+    let { query, page = 0 } = jsonBody
+    query = query.replace(' ', '')
 
     try {
         const filePath = path.resolve(__dirname, `data/25-2.xls`);
@@ -15,30 +16,37 @@ exports.handler = async (event) => {
         const sheetName = workbook.SheetNames[0];
         const data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
 
-        const filteredData = data.filter(r => {
+        const filteredData = data.map(r => {
             if (query.includes(r['주담당교수'])) {
                 for (let alphabet of query.replace(r['주담당교수'], '')) {
                     if (!r['교과목명'].includes(alphabet)) {
-                        return false
+                        return [r, -1]
                     }
                 }
-                return true
+                return [r, r['교과목명'].length - query.length + 5]
             }
 
             for (let alphabet of query) {
                 if (!r['교과목명'].includes(alphabet)) {
-                    return false
+                    return [r, -1]
                 }
             }
 
-            return true
+            return [r, r['교과목명'].length - query.length]
+        }).filter(x => x[1] !== -1)
 
-        })
+        const pages = Math.ceil(filteredData.length / 5)
 
-        let _data = filteredData
+        let _data = filteredData.sort((a, b) => a[1] - b[1]).map(x => x[0])
 
-        if (filteredData.length > 5) {
-            _data = [filteredData[0], filteredData[1], filteredData[2], filteredData[3], filteredData[4]]
+        if (5 * page >= filteredData.length) {
+            _data = []
+        } else {
+            _data = _data.splice(page * 5)
+
+            if (_data.length > 5) {
+                _data = [_data[0], _data[1], _data[2], _data[3], _data[4]]
+            }
         }
 
         let finalData = _data.map((r) => ({
@@ -50,7 +58,7 @@ exports.handler = async (event) => {
 
         return {
             statusCode: 200,
-            body: JSON.stringify({ data: finalData }),
+            body: JSON.stringify({ data: finalData, pages }),
         };
     } catch (error) {
         console.error('Error processing Excel file:', error);

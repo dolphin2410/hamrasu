@@ -2,9 +2,10 @@ import Navbar from "../components/Navbar";
 import styles from "./MyPage.module.css";
 
 import { createClient, type Session } from "@supabase/supabase-js";
-import { useEffect, useState } from "react";
-import { getAllRecords, getUserMap, PartyObject } from "../util/database";
-import { PrimaryButton, SecondaryButton } from "../components/Button";
+import { useEffect, useRef, useState } from "react";
+import { getAllRecords, getUserMap, PartyObject, removePartyRecord } from "../util/database";
+import { PrimaryButton, SecondaryButton, DangerButton } from "../components/Button";
+import clsx from "clsx";
 
 const supabaseUrl = "https://irzabsmohimbxzyofkeb.supabase.co";
 const supabaseKey =
@@ -16,6 +17,41 @@ export default function MyPage() {
   const [username, setUsername] = useState("내");
   const [lectures, setLectures] = useState<Map<string, PartyObject> | null>(null);
   const [myLectures, setMyLectures] = useState<Map<string, PartyObject> | null>(null);
+  const [currLecture, setCurrLecture] = useState<PartyObject | null>(null)
+
+  const modalRef = useRef<HTMLDivElement>(null)
+  const unmodalRef = useRef<HTMLDivElement>(null)
+
+  const toggleModal = () => {
+    modalRef.current?.classList.add(styles.hidden)
+    unmodalRef.current?.classList.add(styles.hidden)
+  }
+
+  const renderModal = (lecture: PartyObject) => {
+    modalRef.current?.classList.remove(styles.hidden)
+    unmodalRef.current?.classList.remove(styles.hidden)
+    setCurrLecture(lecture)
+  }
+
+  const leaveCurrentLecture = async () => {
+    if (!currLecture || !session) {
+      return
+    }
+
+    const res = confirm('탈퇴 후 파티 참가하기에서 다시 참가하실 수 있습니다. 탈퇴 하시겠습니까?')
+
+    if (!res) return
+
+    const isSuccess = await removePartyRecord(currLecture.professor, currLecture.lecture_name, session.user.id)
+
+    if (isSuccess) {
+      alert('성공적으로 탈퇴하였습니다')
+    } else {
+      alert('오류가 발생하였습니다')
+    }
+
+    window.location.reload()
+  }
 
   useEffect(() => {
     client.auth.getSession().then(async ({ data: { session } }) => {
@@ -84,7 +120,7 @@ export default function MyPage() {
                   </div>
                 </div>
                 <div>
-                  {[lecture.leader, ...(lecture.mates || [])].map(
+                  {[lecture.leader, ...(lecture.mates.slice(2) || [])].map(
                     (name, idx) => {
                       const isVerified =
                         idx === 0
@@ -101,16 +137,32 @@ export default function MyPage() {
                               : ""
                           }
                         >
-                          {name},&nbsp;
+                          {name}{idx !== lecture.mates.length && ',&nbsp;'}
                         </span>
                       );
                     },
                   )}
+                  {lecture.mates.length > 2 && <span>외 {lecture.mates.length - 2}인</span>}
+                </div>
+                <div className={styles.podMore} onClick={() => renderModal(lecture)}>
+                  자세히 보기
                 </div>
               </div>
             </div>
           );
         })}
+      </div>
+      <div className={clsx(styles.unmodal, styles.hidden)} ref={unmodalRef} onClick={toggleModal}></div>
+      <div className={clsx(styles.modal, styles.hidden)} ref={modalRef}>
+        <div className={styles.modalTop}>
+          <h2 className={styles.modalTitle}>가입 명단</h2>
+          <h2 className={styles.modalExit} onClick={toggleModal}>X</h2>
+        </div>
+        <ul className={styles.modalList}>
+          {currLecture && [currLecture.leader, ...currLecture.mates].map(mate => <li className={styles.modalListItem} key={mate}>{mate}</li>)}
+          {currLecture && <li className={clsx(styles.modalListItem, styles.lectureExitButtonWrapper)}><DangerButton onClick={leaveCurrentLecture}>탈퇴하기</DangerButton></li>}
+          {!currLecture && <li className={styles.modalListItem}>잘못된 접근 경로</li>}
+        </ul>
       </div>
     </>
   );

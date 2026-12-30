@@ -245,3 +245,81 @@ span[data-verified=false] {
 .whatis {
     background-color: rgba(162, 143, 0, 0.283);
 }
+
+.modal {
+    position: fixed;
+    width: 300px;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    justify-self: center;
+    align-self: center;
+    background-color: white;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.283);
+    z-index: 30;
+    overflow-y: scroll;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.unmodal {
+    position: fixed;
+    z-index: 25;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background-color: rgba(88, 88, 88, 0.572);
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.modalTop {
+    display: flex;
+    justify-content: space-between;
+}
+
+.modalTitle {
+    display: inline;
+    padding: 5px 10px;
+}
+
+.modalExit {
+    cursor: pointer;
+    background-color: rgb(255, 103, 103);
+    border: 1px solid black;
+    display: inline;
+}
+
+.modalContent {
+    background-color: rgb(255, 213, 0);
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modalFooter {
+    display: flex;
+    justify-content: space-between;
+    background-color: gray;
+    padding: 5px 10px;
+}
+
+.modalFooter > * {
+    padding: 3px 6px;
+}
+
+.notAgainWrapper > * {
+    margin-right: 10px;
+    font-size: 0.9rem;
+}
+
+input[type="checkbox"] {
+    transform: scale(1.5);
+}

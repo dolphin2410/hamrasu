@@ -5,9 +5,31 @@ import Navbar from "../components/Navbar";
 import styles from "./HomePage.module.css";
 import WiggleHelp from "../components/WiggleHelp";
 import WiggleHelpStyles from "../components/WiggleHelp.module.css"
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export default function HomePage() {
+  const modalRef = useRef<HTMLDivElement>(null)
+  const unmodalRef = useRef<HTMLDivElement>(null)
+  const notAgainRef = useRef<HTMLInputElement>(null)
+
+  const toggleModal = () => {
+    modalRef.current?.classList.add(styles.hidden)
+    unmodalRef.current?.classList.add(styles.hidden)
+
+    notAgainRef.current?.checked && localStorage.setItem('temp001', 'true')
+  }
+
+  useEffect(() => {
+    if (document.referrer.startsWith('http://localhost') || document.referrer.startsWith('https://hamrasu.netlify.app')) {
+      return
+    }
+    
+    if (localStorage.getItem('temp001') === null) {
+      modalRef.current?.classList.remove(styles.hidden)
+      unmodalRef.current?.classList.remove(styles.hidden)
+    }
+  }, [])
+
   useEffect(() => {
     window.addEventListener('scroll', () => {
         if (window.scrollY >= 200) {
@@ -76,6 +98,22 @@ export default function HomePage() {
         </div>
       </div>
       <WiggleHelp />
+      <div className={clsx(styles.unmodal, styles.hidden)} ref={unmodalRef} onClick={toggleModal}></div>
+      <div className={clsx(styles.modal, styles.hidden)} ref={modalRef}>
+        <div className={styles.modalTop}>
+          <h2 className={styles.modalTitle}>이벤트</h2>
+        </div>
+        <div className={styles.modalContent}>
+          대충 홍보 이미지
+        </div>
+        <div className={styles.modalFooter}>
+          <span className={styles.notAgainWrapper}>
+            <label htmlFor="notagain">다시 보지 않기</label>
+            <input type="checkbox" ref={notAgainRef} id="notagain" />
+          </span>
+          <span className={styles.modalExit} onClick={toggleModal}>닫기</span>
+        </div>
+      </div>
     </>
   );
 }
