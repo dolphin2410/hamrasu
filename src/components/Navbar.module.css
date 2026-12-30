@@ -86,6 +86,10 @@
         box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.08);
         padding-bottom: 30px;
     }
+
+    .navGroupContents[data-single="true"] {
+        height: 50px;
+    }
     
     .navGroupContents > * {
         text-align: center;

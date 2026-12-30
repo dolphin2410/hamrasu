@@ -5,6 +5,8 @@
     justify-self: center;
     align-items: center;
     bottom: 20px;
+    right: 0;
+    left: 0;
     background-color: rgba(185, 184, 184, 0.407);
     border-radius: 10px;
     padding: 10px 20px;
