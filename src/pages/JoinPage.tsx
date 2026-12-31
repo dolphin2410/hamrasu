@@ -125,7 +125,7 @@ export default function JoinPage() {
                 <div className={styles.time}>{Array.from(new Set(lecture.time.split("/"))).join(' ')}</div>
               </div>
               <div className={styles.podColleagueList}>
-                {[lecture.leader, ...(lecture.mates.slice(2) || [])].map(
+                {[lecture.leader, ...(lecture.mates.slice(0, 2) || [])].map(
                   (name, idx) => {
                     const isVerified =
                       idx === 0
@@ -142,7 +142,7 @@ export default function JoinPage() {
                             : ""
                         }
                       >
-                        {name}{idx !== lecture.mates.length && ',&nbsp;'}
+                        {name}{idx !== lecture.mates.length && ' '}
                       </span>
                     );
                   },

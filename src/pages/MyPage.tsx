@@ -120,7 +120,7 @@ export default function MyPage() {
                   </div>
                 </div>
                 <div>
-                  {[lecture.leader, ...(lecture.mates.slice(2) || [])].map(
+                  {[lecture.leader, ...(lecture.mates.slice(0, 2) || [])].map(
                     (name, idx) => {
                       const isVerified =
                         idx === 0
@@ -137,7 +137,7 @@ export default function MyPage() {
                               : ""
                           }
                         >
-                          {name}{idx !== lecture.mates.length && ',&nbsp;'}
+                          {name}{idx !== lecture.mates.length && ' '}
                         </span>
                       );
                     },
