@@ -51,7 +51,7 @@ export default function JoinPage() {
       alert('오류가 발생하였습니다')
     }
 
-    window.location.reload()
+    // window.location.reload()
   }
 
   useEffect(() => {

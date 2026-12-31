@@ -83,12 +83,14 @@ export async function removePartyRecord(professor: string, lecture_name: string,
     if (!data) return false
 
     const targetUserAction = data.find(x => x.user_id === user_id)?.action
-    
+
     if (targetUserAction === 'create') {
         if (data.length > 1) {
             const { error: updateError } = await client.from('raon_parties')
                 .update({ action: 'create' })
-                .eq('user_id', data[1].user_id)
+                .eq('user_id', data.filter(x => x.user_id !== user_id)[0].user_id)
+                .eq('professor', professor)
+                .eq('lecture_name', lecture_name)
 
             if (updateError) {
                 console.error(updateError)
