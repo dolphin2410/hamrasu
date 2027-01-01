@@ -93,7 +93,7 @@ export default function MyPage() {
     <>
       <Navbar />
       {lectures && <h2 className={styles.pageTitle}>{username} 파티</h2>}
-      <div className={styles.homepageLoginWrap}>
+      <div className={styles.homepageLoginWrap} data-no-item={!myLectures}>
         {lectures && !myLectures && (
             <div className={styles.raonraindiv}>
                 <img src="/raonrain.jpeg" width={200} />
