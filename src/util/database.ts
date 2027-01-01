@@ -61,9 +61,9 @@ export async function isUserRegistered(user_id: string): Promise<boolean> {
     return true
 }
 
-export async function addPartyRecord(professor: string, lecture_name: string, user_id: string, time: string, action: 'join' | 'create'): Promise<boolean> {
+export async function addPartyRecord(professor: string, lecture_name: string, user_id: string, time: string): Promise<boolean> {
     const { error } = await client.from('raon_parties')
-        .insert({ professor, lecture_name, user_id, time, action })
+        .insert({ professor, lecture_name, user_id, time })
 
     if (error) {
         console.error(error)
@@ -82,30 +82,11 @@ export async function removePartyRecord(professor: string, lecture_name: string,
 
     if (!data) return false
 
-    const targetUserAction = data.find(x => x.user_id === user_id)?.action
-
-    if (targetUserAction === 'create') {
-        if (data.length > 1) {
-            const { error: updateError } = await client.from('raon_parties')
-                .update({ action: 'create' })
-                .eq('user_id', data.filter(x => x.user_id !== user_id)[0].user_id)
-                .eq('professor', professor)
-                .eq('lecture_name', lecture_name)
-
-            if (updateError) {
-                console.error(updateError)
-                return false
-            }
-        }
-    } else if (targetUserAction !== 'join') {
-        return false
-    }
-
     if (queryError) {
         console.error(queryError)
         return false
     }
-    
+     
     const { error: removeError } = await client.from('raon_parties')
         .delete()
         .eq('user_id', user_id)
@@ -184,13 +165,19 @@ export async function getAllRecords(user_map: Map<string, UserObject>): Promise<
             if (!userObject?.name)
                 continue
 
-            if (row.action == 'create') {
-                const targetObjectExists = partiesObject.has(`${row.professor}|${row.lecture_name}`)
+            const targetObjectExists = partiesObject.has(`${row.professor}|${row.lecture_name}`)
 
-                //! TODO 해결 방안 찾기
-                if (targetObjectExists)
+            if (targetObjectExists) {
+                const targetObject = partiesObject.get(`${row.professor}|${row.lecture_name}`)!!
+                if (targetObject.leader_id === userObject.user_id || targetObject.mates_ids.includes(userObject.user_id)) 
                     continue
 
+                targetObject.mates.push(userObject.name)
+                targetObject.mates_ids.push(userObject.user_id)
+                targetObject.mates_verified.push(userObject.verified)
+
+                partiesObject.set(`${row.professor}|${row.lecture_name}`, targetObject)
+            } else {
                 partiesObject.set(`${row.professor}|${row.lecture_name}`, {
                     leader: userObject.name,
                     leader_verified: userObject.verified,
@@ -202,21 +189,6 @@ export async function getAllRecords(user_map: Map<string, UserObject>): Promise<
                     lecture_name: row.lecture_name,
                     time: row.time
                 })
-            } else {
-                const targetObject = partiesObject.get(`${row.professor}|${row.lecture_name}`)
-
-                //! TODO: 해결하기
-                if (!targetObject)
-                    continue
-
-                if (targetObject.leader_id === userObject.user_id || targetObject.mates_ids.includes(userObject.user_id)) 
-                    continue
-
-                targetObject.mates.push(userObject.name)
-                targetObject.mates_ids.push(userObject.user_id)
-                targetObject.mates_verified.push(userObject.verified)
-
-                partiesObject.set(`${row.professor}|${row.lecture_name}`, targetObject)
             }
         }
     }

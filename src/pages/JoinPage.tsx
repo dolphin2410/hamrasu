@@ -51,7 +51,7 @@ export default function JoinPage() {
       alert('오류가 발생하였습니다')
     }
 
-    // window.location.reload()
+    window.location.reload()
   }
 
   useEffect(() => {
@@ -86,7 +86,7 @@ export default function JoinPage() {
     })()
   }, [session])
 
-  async function joinParty(lecture: string, professor: string) {
+  async function joinParty(lecture: string, professor: string, time: string) {
     if (!session && !loginRequired) {
       setLoginRequired(true)
       return;
@@ -98,7 +98,7 @@ export default function JoinPage() {
       return
     }
 
-    const result = await addPartyRecord(professor, lecture, session?.user.id!!, '', 'join')
+    const result = await addPartyRecord(professor, lecture, session?.user.id!!, time)
 
     if (result) {
       alert('파티에 참가하였습니다!')
@@ -155,7 +155,7 @@ export default function JoinPage() {
                   이미 가입함
                 </SecondaryButton>
                 :
-                <SecondaryButton onClick={() => joinParty(lecture.lecture_name, lecture.professor)}>
+                <SecondaryButton onClick={() => joinParty(lecture.lecture_name, lecture.professor, lecture.time)}>
                   가입하기
                 </SecondaryButton>
               }

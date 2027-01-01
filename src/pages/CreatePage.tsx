@@ -77,7 +77,7 @@ export default function CreatePage() {
     if (partyObject.has(`${professor}|${lecture}`)) {
       alert('이미 존재하는 파티입니다.')
     } else {
-      const res = await addPartyRecord(professor, lecture, session?.user.id!!, time, 'create')
+      const res = await addPartyRecord(professor, lecture, session?.user.id!!, time)
       if (res) {
         alert('파티 생성에 성공하였습니다!')
       } else {
